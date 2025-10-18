@@ -1,0 +1,37 @@
+create database warehouse2;
+go
+use warehouse2;
+go
+create table date_dimension(
+day_number int primary key,
+day_date datetime,
+week_number int,
+month_number int,
+year_number int);
+create table customer_dimension(
+costomer_id int primary key,
+customer_name varchar,
+customer_address varchar,
+other_details varchar);
+create table data_warehouse_fact(
+fact_id int primary key,
+customer_id int,
+day_number int,
+geographic_area varchar,
+product_code int,
+fact_name varchar,
+fact_description varchar,
+fact_amount int,
+fact_count int,
+other_fact_details varchar);
+create table product_dimension(
+product_code int primary key,
+product_description varchar,
+other_product_details varchar);
+create table geographic_dimension(
+geographic_area varchar primary key,
+geographic_area_name varchar,
+region varchar,
+country varchar,
+other_region_details varchar);
+
